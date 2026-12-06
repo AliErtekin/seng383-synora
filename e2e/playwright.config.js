@@ -35,7 +35,7 @@ module.exports = defineConfig({
     {
       command: `node -e "require('fs').rmSync('${dbFile}', { force: true })" && node src/seed.js && node src/server.js`,
       cwd: backend,
-      env: { DB_FILE: dbFile, PORT: '3001', JWT_SECRET: 'e2e-secret' },
+      env: { DB_FILE: dbFile, PORT: '3001', JWT_SECRET: 'e2e-secret', AI_MODE: 'mock' },
       url: 'http://localhost:3001/api/health',
       reuseExistingServer: false,
       timeout: 60_000,
