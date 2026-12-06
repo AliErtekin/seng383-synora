@@ -4,7 +4,7 @@ SYNORA is a web platform that brings parents, specialists and children together 
 
 Course project for SENG 383 – Software Project III, Fall 2026 (Çankaya University).
 
-**Application version:** `0.2.0` – M1–M8. The `v0.2` release tag is published only after teammate review, green CI and merge; see [Releases](https://github.com/AliErtekin/seng383-synora/releases) for published versions.
+**Current version:** `v0.2` – M1–M8 ([release notes](https://github.com/AliErtekin/seng383-synora/releases/tag/v0.2)). See [Releases](https://github.com/AliErtekin/seng383-synora/releases) for all published versions.
 
 ## Features in v0.2
 

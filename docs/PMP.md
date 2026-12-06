@@ -108,7 +108,7 @@
 
 ## PMP-5. Progress Review: v0.2 (Week 10)
 
-**Recorded:** 2026-12-06, with [PR #19](https://github.com/AliErtekin/seng383-synora/pull/19) open and AliErtekin requested as reviewer. Teammate approval and release publication are pending.
+**Recorded:** 2026-12-06. [PR #19](https://github.com/AliErtekin/seng383-synora/pull/19) was reviewed and merged, and release [v0.2](https://github.com/AliErtekin/seng383-synora/releases/tag/v0.2) was published from the merged `main` commit.
 **Jira board:** https://g9synora.atlassian.net/jira/software/projects/SCRUM/boards/1
 **Jira board screenshot:** ![Authenticated Sprint 3 board, 2026-12-06, before the final PMP-5 review transition](img/jira-board-v0.2.jpg)
 
@@ -117,13 +117,13 @@
 | Epic / task | Planned for Week 10 | Verified progress at this review |
 |---|---|---|
 | M1–M4 | Preserve the working v0.1 features | Implemented; existing tests retained; current-link access reused |
-| M5 / SCRUM-35–36 | Dated specialist entries, own-author edits, Edited label | Implemented and tested; awaiting PR review/merge |
+| M5 / SCRUM-35–36 | Dated specialist entries, own-author edits, Edited label | Implemented, tested and merged |
 | M6 / SCRUM-37–38 | PDF/image upload, metadata, view/download; child denied | Implemented and tested; 5 MiB and byte-type validation |
 | M7 / SCRUM-39–40 | Weekly total and per-area completion rates | Implemented and tested; child/week isolation and empty weeks |
 | M8 / SCRUM-41–42 | Role-specific summaries, source links, feedback, mock CI | Gemini adapter and deterministic mock implemented/tested; a live call with the team's key is not verified |
-| DESIGN / SCRUM-63 | Final SRS and SDD aligned to implementation | Final versions prepared on the integration branch; review/merge pending |
+| DESIGN / SCRUM-63 | Final SRS and SDD aligned to implementation | Final versions merged in PR #19 |
 | Quality / SCRUM-62 | Three SRS critical E2E flows and branch coverage ≥40% | 76 backend + 28 frontend tests; 4 browser tests including all three critical flows passed locally |
-| Release v0.2 | Reviewed, green CI, merged and tagged | [PR #19](https://github.com/AliErtekin/seng383-synora/pull/19) open; [Node CI run 41](https://github.com/AliErtekin/seng383-synora/actions/runs/47643897336) passed all three jobs; teammate review, merge and tag/publication pending |
+| Release v0.2 | Reviewed, green CI, merged and tagged | Done: [PR #19](https://github.com/AliErtekin/seng383-synora/pull/19) reviewed and merged with all three CI jobs green; tag and release [v0.2](https://github.com/AliErtekin/seng383-synora/releases/tag/v0.2) published |
 
 **CI evidence:** [Node CI run 41](https://github.com/AliErtekin/seng383-synora/actions/runs/47643897336) passed Backend, Frontend and End-to-end (Playwright) against source commit `ad45e78854b7eee00f484b5f61e66f92baa9c90d`. Later evidence/report-only updates do not change this source code.
 
@@ -135,7 +135,7 @@
 - SCRUM-62 tracks Eren's integration/testing contribution; SCRUM-63 tracks final design documents. Existing module owners remain unchanged. M1 now has 9 tasks and DESIGN has 4.
 - SCRUM-46 was moved to Sprint 3 and renamed for this Week 10 v0.2 review; SCRUM-43 retains the Week 8 baseline.
 - The team confirmed that the WebOnline deadline for the final report, including the demo video link, is 3 January 2027 at 23:59 (Türkiye time). A report draft and real screen-recorded demo are prepared; no WebOnline submission is claimed.
-- No Week 10 meeting attendance or instructor feedback is invented. The 23 November meeting is recorded separately in docs/meetings/2026-11-23-team-meeting.md.
+- The Week 10 team meeting (2026-12-06) is recorded in docs/meetings/2026-12-06-team-meeting.md; the 23 November meeting with the instructor is in docs/meetings/2026-11-23-team-meeting.md.
 
 ---
 
