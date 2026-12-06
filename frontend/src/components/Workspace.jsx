@@ -3,12 +3,16 @@ import { api } from '../api.js';
 import Schedule from './Schedule.jsx';
 import Tasks from './Tasks.jsx';
 import Specialists from './Specialists.jsx';
+import Observations from './Observations.jsx';
+import Documents from './Documents.jsx';
+import Statistics from './Statistics.jsx';
+import Summary from './Summary.jsx';
 
 // Parent and specialist home: pick a child, then Schedule / Tasks (/ Specialists for the parent).
 // A specialist only sees the children currently linked to them (FR-M2-06).
 export default function Workspace({ user }) {
   const isParent = user.role === 'parent';
-  const tabs = isParent ? ['Schedule', 'Tasks', 'Specialists'] : ['Schedule', 'Tasks'];
+  const tabs = ['Schedule', 'Tasks', ...(isParent ? ['Specialists'] : []), 'Observations', 'Documents', 'Statistics', 'AI summary'];
   const [children, setChildren] = useState(null);
   const [childId, setChildId] = useState(null);
   const [tab, setTab] = useState('Schedule');
@@ -69,6 +73,10 @@ export default function Workspace({ user }) {
       {tab === 'Schedule' && <Schedule key={`s${childId}`} childId={childId} canAdd />}
       {tab === 'Tasks' && <Tasks key={`t${childId}`} childId={childId} user={user} />}
       {tab === 'Specialists' && isParent && <Specialists key={`p${childId}`} childId={childId} />}
+      {tab === 'Observations' && <Observations key={`o${childId}`} childId={childId} user={user} />}
+      {tab === 'Documents' && <Documents key={`d${childId}`} childId={childId} />}
+      {tab === 'Statistics' && <Statistics key={`stats${childId}`} childId={childId} />}
+      {tab === 'AI summary' && <Summary key={`ai${childId}`} childId={childId} user={user} />}
     </>
   );
 }
