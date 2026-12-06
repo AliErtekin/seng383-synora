@@ -108,9 +108,11 @@
 
 ## PMP-5. Progress Review: v0.2 (Week 10)
 
-**Recorded:** 2026-12-06, before teammate review and release publication.
+**Recorded:** 2026-12-06, with [PR #19](https://github.com/AliErtekin/seng383-synora/pull/19) open and AliErtekin requested as reviewer. Teammate approval and release publication are pending.
 **Jira board:** https://g9synora.atlassian.net/jira/software/projects/SCRUM/boards/1
-**Jira evidence:** [Sprint 3 API snapshot](evidence/jira-week10.md). A new signed-in board screenshot still needs to be captured; the v0.1 image above is historical.
+**Jira board screenshot:** ![Authenticated Sprint 3 board, 2026-12-06, before the final PMP-5 review transition](img/jira-board-v0.2.jpg)
+
+**Jira evidence:** [Sprint 3 API snapshot](evidence/jira-week10.md). The screenshot shows 10 implementation tasks In Review and PMP-5 In Progress at capture time; the v0.1 image above is historical.
 
 | Epic / task | Planned for Week 10 | Verified progress at this review |
 |---|---|---|
@@ -121,7 +123,9 @@
 | M8 / SCRUM-41–42 | Role-specific summaries, source links, feedback, mock CI | Gemini adapter and deterministic mock implemented/tested; a live call with the team's key is not verified |
 | DESIGN / SCRUM-63 | Final SRS and SDD aligned to implementation | Final versions prepared on the integration branch; review/merge pending |
 | Quality / SCRUM-62 | Three SRS critical E2E flows and branch coverage ≥40% | 76 backend + 28 frontend tests; 4 browser tests including all three critical flows passed locally |
-| Release v0.2 | Reviewed, green CI, merged and tagged | Candidate prepared; PR CI, teammate review, merge and tag/publication pending |
+| Release v0.2 | Reviewed, green CI, merged and tagged | [PR #19](https://github.com/AliErtekin/seng383-synora/pull/19) open; [Node CI run 41](https://github.com/AliErtekin/seng383-synora/actions/runs/47643897336) passed all three jobs; teammate review, merge and tag/publication pending |
+
+**CI evidence:** [Node CI run 41](https://github.com/AliErtekin/seng383-synora/actions/runs/47643897336) passed Backend, Frontend and End-to-end (Playwright) against source commit `ad45e78854b7eee00f484b5f61e66f92baa9c90d`. Later evidence/report-only updates do not change this source code.
 
 **Measured branch coverage:** backend 92.07%, frontend 88.88% on the implemented v0.2 scope. Both test runners enforce a 40% minimum. These measurements do not establish a successful live Gemini call.
 

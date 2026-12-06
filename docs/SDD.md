@@ -269,6 +269,8 @@ Parents and specialists select a child and use Schedule, Tasks, Observations, Do
 | Child home | [Child workspace](img/child-workspace.svg) | M3, M4 |
 | Documents | [Documents](img/documents.svg) | M6 |
 
+Actual v0.2 implementation: [AI summary screen](img/v0.2-summary.png).
+
 ## 7. Change Log
 
 | Date | Change | By |
