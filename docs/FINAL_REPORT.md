@@ -1,0 +1,86 @@
+# SYNORA - Final Project Report
+
+**Course:** SENG 383 - Software Project III, Fall 2026
+**Team:** SYNORA (G9, Section 2)
+**Authors:** Ali Ertekin, Muhammed Eren Yanık, Bora Yaman
+**Report date:** 2026-12-06
+**Status:** Week 10 draft for team review; v0.2 implementation candidate. This is not a claim that v1.0 or a WebOnline submission is complete.
+
+**Demo video:** [Watch/download the actual M1-M8 screen recording](https://github.com/AliErtekin/seng383-synora/blob/SCRUM-62-v0.2-week-10/docs/demo/synora-v0.2-demo.mp4).
+The approximately 1 minute 41 second video uses real frontend/API/database interactions, synthetic accounts and explicit deterministic AI mock mode. English chapter captions are embedded; it does not claim a live Gemini call.
+
+## 1. Purpose and scope
+
+SYNORA brings parents, linked specialists and children together around a shared schedule, task list and record of observations. Adults can review documents, weekly statistics and source-linked AI summaries. AI supports human review; it does not issue a diagnosis, treatment recommendation or automated decision.
+
+The required delivery is a locally runnable React/Vite frontend, Node.js/Express API and SQLite database. Cloud deployment, real personal data, invitations and an admin panel are outside scope.
+
+## 2. Team and process
+
+| Member | GitHub | Listed project role |
+|---|---|---|
+| Ali Ertekin | AliErtekin | Developer |
+| Muhammed Eren Yanık | yanikeren | Developer |
+| Bora Yaman | BoraY400 | Developer, project manager |
+
+Planning and tracking use Jira project SCRUM. Changes use issue-key branches and commits, pull requests, teammate review and GitHub Actions. The repository contains the PMP, stable-ID SRS, implementation-aligned SDD, UI sketches and dated team meeting records. The 23 November instructor meeting was attended by all three team members; Eren reported no requested corrections. No additional meeting participation or instructor grading is inferred.
+
+Repository: https://github.com/AliErtekin/seng383-synora
+Jira: https://g9synora.atlassian.net/jira/software/projects/SCRUM/boards/1
+
+## 3. Implemented functionality
+
+| Module | Implemented behavior | Main evidence |
+|---|---|---|
+| M1 | Email/password login, JWT, account-defined roles and role screens | auth tests, App tests, E2E Flows 1-2 |
+| M2 | Parent links/unlinks specialists; current relationship checked on every child request | children/access tests, E2E Flow 1 |
+| M3 | Adults add events; weekly calendar; child's upcoming events | events/screens tests, E2E Flow 2 |
+| M4 | Adults assign area/due-date tasks; child completes; assigner sees persisted status | tasks tests, E2E Flow 2 |
+| M5 | Linked specialists create dated observations; only linked author edits; Edited marker; child denied | v02 API/UI tests, M5-M7 browser test |
+| M6 | PDF/PNG/JPEG/GIF/WebP upload, byte-type check, 5 MiB limit, metadata, authenticated preview/download | v02/file-API tests, M5-M7 browser test |
+| M7 | Monday-based total and per-area completion rates; child/week isolation and empty states | v02 API/UI tests, M5-M7 browser test |
+| M8 | Separate parent/specialist prompts, Gemini/mock boundary, AI label, valid sources and saved parent feedback | provider-contract/API/UI tests, E2E Flow 3 |
+
+## 4. Architecture and data
+
+The React client sends a JWT to Express. The server loads the current account, verifies role and current child access, validates input and queries SQLite. Data tables cover users, child profiles, specialist links, events, tasks, observations, documents and AI summaries. New tables are created without deleting an existing database. Documents store metadata and bytes together.
+
+A unique child/specialist pair prevents duplicate relationships. An unlinked specialist loses access even with a still-valid token. Children cannot request observations, documents, statistics or summaries. Stored summaries and feedback belong to their requester, and source links recheck authorization.
+
+SRS: [final Week 10 requirements](SRS.md)
+SDD: [final Week 10 architecture, schema, routes and three sequence diagrams](SDD.md)
+PMP: [project plan and Week 10 progress review](PMP.md)
+
+## 5. AI implementation and limits
+
+Only backend summary.js accesses the provider. In Gemini mode it requires the team's GEMINI_API_KEY and GEMINI_MODEL. Separate role prompts receive only authorized tasks, events and observations from the selected child/week. Gemini returns source IDs; unknown, duplicate or excessive IDs are rejected. The server renders short role-specific facts, rather than displaying arbitrary model-authored decisions or medical recommendations.
+
+Mock mode is deterministic, clearly labelled and forced in E2E/CI. HTTP contract tests cover the real adapter shape using stubbed transport; a successful call with a real team API key has not been verified. Provider/configuration failures return a visible error and do not silently switch modes. Specialist membership is checked again after a provider response.
+
+## 6. Verification
+
+| Check | Local result on 2026-12-06 |
+|---|---|
+| Backend (Jest + Supertest) | 76/76 tests passed; 8 suites |
+| Frontend (Vitest + Testing Library) | 28/28 tests passed; 4 files |
+| Frontend production build | Passed |
+| Playwright | 4/4 tests passed in Chromium |
+| Backend branch coverage | 92.07% |
+| Frontend branch coverage | 88.88% |
+| Automated demo recording | Passed against real local application |
+
+Both unit-test runners enforce at least 40% branch coverage for v0.2. The separate SRS critical flows are: (1) specialist linking/unlinking and immediate denial, (2) assignment/completion/status across roles, and (3) role-based weekly summaries with source links, isolation and saved parent feedback. An additional browser test covers observations, files and statistics.
+
+Negative tests include unauthorized roles, another family's records, missing/invalid dates, unsupported and oversized files, cross-author edits, fabricated AI sources and unlinking while awaiting the provider. [Node CI run 41](https://github.com/AliErtekin/seng383-synora/actions/runs/47643897336) also passed Backend, Frontend and End-to-end (Playwright) on source commit `ad45e78854b7eee00f484b5f61e66f92baa9c90d`. Teammate review remains pending.
+
+## 7. Delivery status and remaining work
+
+v0.0 and v0.1 are published. The Week 10 v0.2 implementation, final SRS/SDD, PMP-5 update, demo and this report draft are prepared for review. [PR #19](https://github.com/AliErtekin/seng383-synora/pull/19) is open with AliErtekin requested as reviewer. Its source passed all three CI jobs; teammate approval and merge are required before the v0.2 tag/release is published from merged main. Existing task owners have not been reassigned.
+
+PMP-5 now includes a [real signed-in Jira board screenshot](img/jira-board-v0.2.jpg) and an [authenticated API snapshot](evidence/jira-week10.md). The image shows the review-stage sprint before the final PMP-5 review transition. A live Gemini demonstration requires the team's credentials/model. Week 11 PMP-6 and Week 12 v1.0/final peer review remain scheduled work. All members must attend the lab evaluation on Monday 21 December 2026.
+
+The team confirmed the WebOnline final-report deadline as 3 January 2027 at 23:59 (Türkiye time). The final report must include the demo video link. No WebOnline upload or submission receipt is claimed here.
+
+## 8. AI assistance declaration
+
+OpenAI Codex assisted with implementation, tests, documentation and automated recording. Generated changes follow the same test and teammate-review process as other changes. The team remains responsible for reviewing and explaining the code. The new v0.2 integration is awaiting that review; no review or approval is fabricated.

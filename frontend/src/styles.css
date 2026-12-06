@@ -44,7 +44,7 @@ button.secondary:hover { background: #e2e6ee; }
 button.danger { background: var(--danger); }
 button.link { background: none; color: var(--brand); padding: 0.25rem 0.5rem; }
 
-input, select {
+input, select, textarea {
   font: inherit;
   padding: 0.45rem 0.6rem;
   border: 1px solid var(--line);
@@ -70,7 +70,7 @@ label.inline { flex-direction: row; align-items: center; gap: 0.5rem; }
 .card-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
 
 .toolbar { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.tabs { display: flex; gap: 0.25rem; }
+.tabs { display: flex; gap: 0.25rem; flex-wrap: wrap; }
 .tab { background: transparent; color: var(--muted); }
 .tab:hover { background: #eef1f6; }
 .tab.active { background: var(--card); color: var(--brand); border: 1px solid var(--line); }
@@ -97,6 +97,16 @@ label.inline { flex-direction: row; align-items: center; gap: 0.5rem; }
 .task.completed strong { text-decoration: line-through; color: var(--muted); }
 
 .child-grid { display: grid; gap: 1rem; }
+textarea { min-height: 6rem; resize: vertical; }
+.form-row label.wide { flex-basis: 100%; }
+.record-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.data-table { width: 100%; border-collapse: collapse; text-align: left; }
+.data-table th, .data-table td { padding: 0.6rem; border-bottom: 1px solid var(--line); }
+.data-table caption { text-align: left; margin: 0.75rem 0; font-weight: 600; }
+.document-image { max-width: 100%; max-height: 70vh; }
+iframe { width: 100%; height: 60vh; border: 1px solid var(--line); }
+.source-record { margin-top: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 6px; }
 
 @media (max-width: 600px) {
   .row { flex-direction: column; align-items: flex-start; }

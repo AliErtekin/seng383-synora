@@ -9,6 +9,8 @@ const DEMO_USERS = [
   { email: 'teacher@synora.test', displayName: 'Demo Teacher', role: 'specialist' },
   { email: 'therapist@synora.test', displayName: 'Demo Therapist', role: 'specialist' },
   { email: 'child@synora.test', displayName: 'Demo Child', role: 'child' },
+  { email: 'other-parent@synora.test', displayName: 'Other Demo Parent', role: 'parent' },
+  { email: 'other-child@synora.test', displayName: 'Other Demo Child', role: 'child' },
 ];
 
 // Monday of the current week (UTC), as YYYY-MM-DD, shifted by `days`.
@@ -34,28 +36,44 @@ function seed(db, now = new Date()) {
     const parent = idOf('parent@synora.test');
     const child = idOf('child@synora.test');
     const therapist = idOf('therapist@synora.test');
+    const otherParent = idOf('other-parent@synora.test');
+    const otherChild = idOf('other-child@synora.test');
 
     db.prepare('INSERT OR IGNORE INTO child_profiles (parent_user_id, child_user_id) VALUES (?, ?)').run(parent, child);
     const childId = db.prepare('SELECT id FROM child_profiles WHERE child_user_id = ?').get(child).id;
+    db.prepare('INSERT OR IGNORE INTO child_profiles (parent_user_id, child_user_id) VALUES (?, ?)').run(otherParent, otherChild);
+    const otherChildId = db.prepare('SELECT id FROM child_profiles WHERE child_user_id = ?').get(otherChild).id;
     db.prepare(
       'INSERT OR IGNORE INTO specialist_links (child_id, specialist_user_id, specialist_type) VALUES (?, ?, ?)'
     ).run(childId, therapist, 'Speech therapist');
 
     const hasRecords = db.prepare('SELECT COUNT(*) AS n FROM events WHERE child_id = ?').get(childId).n > 0;
-    if (hasRecords) return;
+    if (!hasRecords) {
 
     const addEvent = db.prepare(
       'INSERT INTO events (child_id, created_by_user_id, title, starts_at) VALUES (?, ?, ?, ?)'
     );
-    addEvent.run(childId, therapist, 'Speech therapy session', `${dayOfThisWeek(1)}T07:00:00.000Z`);
-    addEvent.run(childId, parent, 'Swimming lesson', `${dayOfThisWeek(3)}T13:30:00.000Z`);
+    addEvent.run(childId, therapist, 'Speech therapy session', `${dayOfThisWeek(1, now)}T07:00:00.000Z`);
+    addEvent.run(childId, parent, 'Swimming lesson', `${dayOfThisWeek(3, now)}T13:30:00.000Z`);
 
     const addTask = db.prepare(
       `INSERT INTO tasks (child_id, assigned_by_user_id, title, description, development_area, due_date)
        VALUES (?, ?, ?, ?, ?, ?)`
     );
-    addTask.run(childId, therapist, 'Name five animals', 'Look at the picture cards and say each animal aloud.', 'language', dayOfThisWeek(4));
-    addTask.run(childId, parent, 'Put toys away', 'Tidy the toy box after playing.', 'self-care', dayOfThisWeek(5));
+    addTask.run(childId, therapist, 'Name five animals', 'Look at the picture cards and say each animal aloud.', 'language', dayOfThisWeek(4, now));
+    addTask.run(childId, parent, 'Put toys away', 'Tidy the toy box after playing.', 'self-care', dayOfThisWeek(5, now));
+    }
+
+    // Separate child and week make summary isolation visible and testable in a demo.
+    for (const [profile, owner, title, due] of [
+      [otherChildId, otherParent, 'PRIVATE_OTHER_FAMILY_TASK', dayOfThisWeek(2, now)],
+      [childId, parent, 'PREVIOUS_WEEK_TASK', dayOfThisWeek(-2, now)],
+    ]) {
+      if (!db.prepare('SELECT 1 FROM tasks WHERE child_id = ? AND title = ?').get(profile, title)) {
+        db.prepare(`INSERT INTO tasks (child_id, assigned_by_user_id, title, description, development_area, due_date)
+          VALUES (?, ?, ?, 'Synthetic isolation example', 'language', ?)`).run(profile, owner, title, due);
+      }
+    }
   })();
   return db;
 }

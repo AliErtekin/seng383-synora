@@ -85,6 +85,14 @@ function tasksRouter(db) {
     return res.json({ task: toTask(findTask(taskId)) });
   });
 
+  router.get('/:taskId', ...access, (req, res) => {
+    const id = parseId(req.params.taskId);
+    if (!id) return res.status(400).json({ error: 'Invalid task ID' });
+    const row = findTask(id);
+    return row && row.child_id === req.child.id ? res.json({ task: toTask(row) })
+      : res.status(404).json({ error: 'Task not found' });
+  });
+
   return router;
 }
 

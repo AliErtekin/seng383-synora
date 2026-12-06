@@ -4,9 +4,13 @@ const { authRouter } = require('./routes/auth');
 const { childrenRouter } = require('./routes/children');
 const { eventsRouter } = require('./routes/events');
 const { tasksRouter } = require('./routes/tasks');
+const { observationsRouter } = require('./routes/observations');
+const { documentsRouter } = require('./routes/documents');
+const { statsRouter } = require('./routes/stats');
+const { summariesRouter } = require('./routes/summaries');
 
 // Builds the Express app. The database is injected so tests can use an in-memory one.
-function createApp(db) {
+function createApp(db, { summaryAdapter } = {}) {
   const app = express();
   app.use(cors());
   app.use(express.json());
@@ -25,6 +29,10 @@ function createApp(db) {
   app.use('/api/children', childrenRouter(db));
   app.use('/api/children/:childId/events', eventsRouter(db));
   app.use('/api/children/:childId/tasks', tasksRouter(db));
+  app.use('/api/children/:childId/observations', observationsRouter(db));
+  app.use('/api/children/:childId/documents', documentsRouter(db));
+  app.use('/api/children/:childId/stats', statsRouter(db));
+  app.use('/api/children/:childId/summaries', summariesRouter(db, summaryAdapter));
 
   return app;
 }

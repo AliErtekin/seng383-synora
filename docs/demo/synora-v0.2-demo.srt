@@ -1,0 +1,51 @@
+1
+00:00:00,208 --> 00:00:06,691
+SYNORA v0.2 | M1-M8 | Synthetic demo data
+
+2
+00:00:06,691 --> 00:00:12,823
+M1: Parent login and role-specific workspace
+
+3
+00:00:12,823 --> 00:00:19,080
+M3: Add an event to the shared weekly schedule
+
+4
+00:00:19,080 --> 00:00:26,424
+M2: Parent links a registered specialist
+
+5
+00:00:26,424 --> 00:00:34,734
+M5: Specialist observation and visible Edited marker
+
+6
+00:00:34,734 --> 00:00:41,294
+M4: Specialist assigns a dated task
+
+7
+00:00:41,294 --> 00:00:49,789
+M1 + M4: Child sees own tasks and marks a task complete
+
+8
+00:00:49,789 --> 00:00:55,968
+M4: The assigner sees the persisted completion status
+
+9
+00:00:55,968 --> 00:01:04,575
+M8: Specialist summary | Explicit deterministic mock mode
+
+10
+00:01:04,575 --> 00:01:12,684
+M6: Upload and view an authenticated synthetic document
+
+11
+00:01:12,684 --> 00:01:21,011
+M7: Weekly completion rate and development-area breakdown
+
+12
+00:01:21,011 --> 00:01:31,761
+M8: Parent summary, working source links and saved feedback
+
+13
+00:01:31,761 --> 00:01:39,782
+M2: Unlinking immediately removes specialist access

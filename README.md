@@ -4,9 +4,9 @@ SYNORA is a web platform that brings parents, specialists and children together 
 
 Course project for SENG 383 – Software Project III, Fall 2026 (Çankaya University).
 
-**Current version:** `v0.1` – M1–M4: login and roles, linking specialists, weekly schedule, tasks.
+**Application version:** `0.2.0` – M1–M8. The `v0.2` release tag is published only after teammate review, green CI and merge; see [Releases](https://github.com/AliErtekin/seng383-synora/releases) for published versions.
 
-## Features in v0.1
+## Features in v0.2
 
 | Module | What works |
 |---|---|
@@ -14,6 +14,10 @@ Course project for SENG 383 – Software Project III, Fall 2026 (Çankaya Univer
 | M2 – Linking specialists | The parent links a registered specialist by email and type, sees the list and unlinks after a confirmation. An unlinked specialist loses access at once, even with a valid token. |
 | M3 – Weekly schedule | The parent and linked specialists add events; everyone with access sees the week; the child sees upcoming events. |
 | M4 – Tasks | The parent and linked specialists assign tasks with a development area and due date; the child marks them done; the assigner sees the status. |
+| M5 – Observations | Linked specialists add dated entries and edit only their own entries; changes show Edited. Hidden from children. |
+| M6 – Documents | Parent/linked specialists upload, list, view and download PDF, PNG, JPEG, GIF or WebP (5 MiB max); types are checked from bytes. Hidden from children. |
+| M7 – Statistics | Selected-week completion totals and rates by development area; empty weeks are clear. |
+| M8 – AI summary | Separate parent/specialist prompts, explicit AI-generated/mock labels, authorized source links and persistent parent feedback. |
 
 ## Tech stack
 
@@ -40,13 +44,13 @@ cd seng383-synora
 
 # 2. Start the backend (terminal 1) – http://localhost:3001
 cd backend
-npm install
+npm ci
 npm run seed     # creates the synthetic demo accounts (safe to run again)
 npm start
 
 # 3. Start the frontend (terminal 2) – http://localhost:5173
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -62,12 +66,26 @@ Open http://localhost:5173 and sign in with a demo account. You can check the AP
 | child@synora.test | child | Demo Child |
 | therapist@synora.test | specialist | Already linked to Demo Child; owns two events and a task in the current week |
 | teacher@synora.test | specialist | Not linked, so the parent can link them in a demo |
+| other-parent@synora.test | parent | Owns only Other Demo Child; summary isolation example |
+| other-child@synora.test | child | Belongs only to the other synthetic family |
 
 To start again from a clean state, stop the backend, delete `backend/synora.db` and run `npm run seed` again.
 
 Log in through the API: `POST http://localhost:3001/api/auth/login` with `{"email": "...", "password": "..."}` returns a JWT. Send it as `Authorization: Bearer <token>` on protected routes such as `GET /api/auth/me`.
 
 Set `JWT_SECRET` in the environment for anything beyond local development; a fixed development secret is used otherwise.
+
+## AI configuration
+
+Local demos default to deterministic **mock mode**, clearly labelled in the UI. No API key is needed for tests or the demo. Gemini is implemented behind one backend adapter. Set `AI_MODE=gemini`, `GEMINI_API_KEY` and `GEMINI_MODEL` in the backend environment to use a model enabled for your project. The model must support `generateContent` structured JSON output. A missing key/model or provider error is shown as an error; it never silently becomes a mock result.
+
+For example, copy `backend/.env.example` to `backend/.env`, fill the values locally, and from `backend/` run:
+
+```bash
+node --env-file=.env src/server.js
+```
+
+Never commit `.env`. The adapter sends only authorized weekly tasks, events and observations. Gemini selects source IDs; server templates render role-specific factual excerpts and links, without accepting arbitrary model recommendations. The live API transport is covered by stubbed contract tests; a successful live call with the team's key is a separate manual verification.
 
 ## Run the tests
 
@@ -76,10 +94,10 @@ cd backend && npm test      # Jest + Supertest, with coverage
 cd frontend && npm test     # Vitest + Testing Library, with coverage
 
 # End-to-end (starts its own seeded backend and the frontend; ports 3001 and 5173 must be free)
-cd e2e && npm install && npx playwright install chromium && npm test
+cd e2e && npm ci && npx playwright install chromium && npm test
 ```
 
-CI (GitHub Actions) runs the backend and frontend tests, then the end-to-end test, on every pull request to `main`.
+CI (GitHub Actions) runs backend/frontend tests with a branch-coverage gate of at least 40%, builds the frontend, then runs the three separate SRS critical flows plus an M5–M7 browser test. Playwright forces AI mock mode. All run on pull requests to `main`.
 
 ## Project structure
 
@@ -87,7 +105,7 @@ CI (GitHub Actions) runs the backend and frontend tests, then the end-to-end tes
 backend/    Express API and SQLite access (src/), tests (tests/)
 frontend/   React app (src/), tests (tests/)
 e2e/        Playwright end-to-end tests
-docs/       PMP.md (project management plan), SRS.md (requirements), SDD.md (design), DEMO.md (demo script), meetings/
+docs/       PMP.md, final SRS.md/SDD.md, DEMO.md, FINAL_REPORT.md (submission draft), releases/, meetings/
 .github/    GitHub Actions CI workflow
 ```
 

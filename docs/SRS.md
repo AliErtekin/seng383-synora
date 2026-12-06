@@ -1,8 +1,8 @@
 # Software Requirements Specification (SRS)
 
-**Team name:** SYNORA  
-**Version:** ☒ First version (Week 6) ☐ Final (Week 10)  
-**Last updated:** 2026-11-08
+**Team name:** SYNORA
+**Version:** ☐ First version (Week 6) ☒ Final (Week 10)
+**Last updated:** 2026-12-06
 
 ---
 
@@ -10,7 +10,7 @@
 
 **Purpose of the system** (2–3 sentences):
 
-The system is a web-based decision support platform that brings parents, specialists and children together around one shared schedule, task list and record of observations. An AI component summarizes the records for each reader according to their role. The AI supports decisions; it never makes them, and every suggestion is shown with the records it is based on.
+The system is a web-based decision support platform that brings parents, specialists and children together around one shared schedule, task list and record of observations. An AI component summarizes the records for each reader according to their role. The AI supports decisions; it never makes them, and every summary is shown with links to the records it is based on.
 
 **Users of the system:**
 
@@ -85,8 +85,8 @@ As a parent or linked specialist, I want to upload and retrieve files on the chi
 
 | ID | Requirement | Priority |
 |---|---|---|
-| FR-M6-01 | The system shall let a parent and linked specialists upload PDF or image files. | Must |
-| FR-M6-02 | The system shall reject other file types with an error. | Must |
+| FR-M6-01 | The system shall let a parent and linked specialists upload PDF, PNG, JPEG, GIF or WebP files of at most 5 MiB. | Must |
+| FR-M6-02 | The system shall determine an uploaded file's type from its bytes and reject unsupported types, empty files and oversized uploads with an error. | Must |
 | FR-M6-03 | The system shall list documents with name, type, uploader and date, and allow viewing and downloading. | Must |
 | FR-M6-04 | The system shall hide documents from the child. | Must |
 
@@ -164,3 +164,4 @@ flowchart LR
 | 2026-11-08 | Clarified role workflows and linked requirements to the Week 6 design. | SYNORA team |
 | 2026-11-08 | Marked as final Week 6 submission. | SYNORA team |
 | 2026-11-14 | Returned to first version: the course schedule sets the final version for Week 10. | SYNORA team |
+| 2026-12-06 | Final Week 10 version aligned with implemented M1–M8 and the three critical Playwright flows; requirement IDs retained. | SYNORA team |

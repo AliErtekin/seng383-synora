@@ -1,0 +1,98 @@
+const { test, expect } = require('@playwright/test');
+const fs = require('node:fs');
+const path = require('node:path');
+
+test('record the real v0.2 application using only synthetic accounts and explicit AI mock mode', async ({ page }) => {
+  const started = Date.now();
+  const chapters = [];
+  async function chapter(text, hold = 6000) {
+    chapters.push({ at: (Date.now() - started) / 1000, text });
+    await page.waitForTimeout(hold);
+  }
+  async function login(email) {
+    await page.goto('/'); await page.getByLabel('Email').fill(email);
+    await page.getByLabel('Password').fill('Demo1234!');
+    await page.getByRole('button', { name: 'Sign in' }).click();
+    await expect(page.getByTestId('current-user')).toBeVisible();
+  }
+  async function logout() { await page.getByRole('button', { name: 'Log out' }).click(); }
+  const today = () => page.evaluate(() => {
+    const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  });
+  await page.goto('/');
+  await chapter('SYNORA v0.2 | M1-M8 | Synthetic demo data', 6000);
+  await login('parent@synora.test');
+  await expect(page.getByRole('list', { name: 'Events' })).toBeVisible();
+  await chapter('M1: Parent login and role-specific workspace');
+  await page.getByLabel('Title', { exact: true }).fill('Weekly reading practice');
+  await page.getByRole('button', { name: 'Add event' }).click();
+  await expect(page.getByRole('list', { name: 'Events' })).toContainText('Weekly reading practice');
+  await chapter('M3: Add an event to the shared weekly schedule');
+  await page.getByRole('tab', { name: 'Specialists' }).click();
+  await page.getByLabel('Specialist email').fill('teacher@synora.test');
+  await page.getByLabel('Specialist type').fill('Teacher');
+  await page.getByRole('button', { name: 'Link specialist' }).click();
+  await expect(page.getByRole('list', { name: 'Linked specialists' })).toContainText('Demo Teacher');
+  await chapter('M2: Parent links a registered specialist');
+  await logout(); await login('teacher@synora.test');
+  await page.getByRole('tab', { name: 'Observations' }).click();
+  await page.getByLabel('Observation text').fill('The synthetic reading activity was completed with five picture cards.');
+  await page.getByRole('button', { name: 'Add observation', exact: true }).click();
+  await expect(page.getByTestId('observation')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Edit observation' }).click();
+  await page.getByLabel('Observation text').fill('The synthetic reading activity was completed with six picture cards.');
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await expect(page.getByText('Edited', { exact: true })).toBeVisible();
+  await chapter('M5: Specialist observation and visible Edited marker', 8000);
+  await page.getByRole('tab', { name: 'Tasks' }).click();
+  await page.getByLabel('Task title').fill('Draw three circles');
+  await page.getByLabel('Development area').selectOption('motor');
+  await page.getByLabel('Due date').fill(await today());
+  await page.getByRole('button', { name: 'Assign task' }).click();
+  await expect(page.getByTestId('task').filter({ hasText: 'Draw three circles' })).toContainText('Pending');
+  await chapter('M4: Specialist assigns a dated task');
+  await logout(); await login('child@synora.test');
+  await expect(page.getByRole('tab')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Mark "Draw three circles" as done' }).click();
+  await expect(page.getByTestId('task').filter({ hasText: 'Draw three circles' })).toContainText('Completed');
+  await chapter('M1 + M4: Child sees own tasks and marks a task complete', 8000);
+  await logout(); await login('teacher@synora.test');
+  await page.getByRole('tab', { name: 'Tasks' }).click();
+  await page.getByLabel('Only tasks I assigned').check();
+  await expect(page.getByTestId('task')).toContainText('Completed');
+  await chapter('M4: The assigner sees the persisted completion status');
+  await page.getByRole('tab', { name: 'AI summary' }).click();
+  await page.getByRole('button', { name: 'Generate summary' }).click();
+  await expect(page.getByTestId('summary-text')).toContainText('Specialist record review');
+  await chapter('M8: Specialist summary | Explicit deterministic mock mode', 8000);
+  await logout(); await login('parent@synora.test');
+  await page.getByRole('tab', { name: 'Documents', exact: true }).click();
+  await page.getByLabel('Document file').setInputFiles(path.join(__dirname, 'synthetic-exercise.png'));
+  await page.getByRole('button', { name: 'Upload document' }).click();
+  await page.getByRole('button', { name: 'View synthetic-exercise.png' }).click();
+  await expect(page.getByRole('region', { name: 'Document preview' })).toBeVisible();
+  await chapter('M6: Upload and view an authenticated synthetic document', 8000);
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download synthetic-exercise.png' }).click();
+  expect((await pending).suggestedFilename()).toBe('synthetic-exercise.png');
+  await page.getByRole('tab', { name: 'Statistics' }).click();
+  await expect(page.getByRole('status')).toContainText('tasks completed');
+  await chapter('M7: Weekly completion rate and development-area breakdown', 8000);
+  await page.getByRole('tab', { name: 'AI summary' }).click();
+  await page.getByRole('button', { name: 'Generate summary' }).click();
+  await expect(page.getByTestId('summary-text')).toContainText('Your weekly overview');
+  await page.getByRole('link', { name: /^task #/ }).first().click();
+  await expect(page.getByRole('region', { name: 'Source record' })).toBeVisible();
+  await page.getByRole('button', { name: 'Helpful', exact: true }).click();
+  await expect(page.getByRole('status')).toHaveText('Feedback saved: helpful');
+  await chapter('M8: Parent summary, working source links and saved feedback', 10000);
+  await page.screenshot({ path: path.join(__dirname, '../../docs/img/v0.2-summary.png'), fullPage: true });
+  await page.getByRole('tab', { name: 'Specialists' }).click();
+  const row = page.getByRole('listitem').filter({ hasText: 'Demo Teacher' });
+  await row.getByRole('button', { name: 'Unlink', exact: true }).click();
+  await row.getByRole('button', { name: 'Yes, unlink' }).click();
+  await logout(); await login('teacher@synora.test');
+  await expect(page.getByTestId('no-children')).toBeVisible();
+  await chapter('M2: Unlinking immediately removes specialist access', 8000);
+  fs.writeFileSync(path.join(__dirname, '../../docs/demo/chapters.json'), JSON.stringify({ chapters, duration: (Date.now() - started) / 1000 }, null, 2));
+});

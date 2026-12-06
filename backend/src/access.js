@@ -6,7 +6,8 @@
 // Use after requireSession. Sets req.child = { id, parentUserId, childUserId }.
 
 function parseId(value) {
-  return /^[1-9]\d*$/.test(String(value)) ? Number(value) : null;
+  const id = Number(value);
+  return /^[1-9]\d*$/.test(String(value)) && Number.isSafeInteger(id) ? id : null;
 }
 
 function canAccessChild(db, user, child) {

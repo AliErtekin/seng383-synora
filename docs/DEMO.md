@@ -1,33 +1,40 @@
-# Demo Script – Release v0.1 (M1–M4)
+# Demo Script - v0.2 (M1-M8)
 
-About 8 minutes. Uses only the synthetic demo accounts (password `Demo1234!`).
+Use only synthetic demo accounts (all passwords: Demo1234!). The recording in docs/demo demonstrates the real local frontend/API/database in explicit AI mock mode; it does not claim a live Gemini call.
 
-## Before the demo
+## Before recording or presenting
 
-1. Pull `main`, then in `backend/`: delete `synora.db` if it exists, run `npm install`, `npm run seed`, `npm start`.
-2. In `frontend/`: `npm install`, `npm run dev`, open http://localhost:5173.
-3. Open the GitHub repository (Actions tab, release `v0.1`) and the Jira board in other tabs.
+1. Follow README to install backend/frontend, seed and start them on ports 3001/5173. For a fresh synthetic database, stop the backend first and reset only its demo database before seeding.
+2. Keep AI_MODE=mock for a repeatable demonstration. A live provider demonstration is separate and requires the team's configured backend key/model.
+3. Open GitHub Actions, Releases and the Jira board in separate tabs. Show actual current results.
 
-## Steps
+## Demonstration
 
-| # | Account | Action | Shows |
-|---|---|---|---|
-| 1 | – | Sign in as `parent@synora.test` with a wrong password. | Error message; no role picker on the login page (FR-M1-01, FR-M1-02). |
-| 2 | parent | Sign in correctly. Open **Schedule**. | Parent screens with Schedule, Tasks, Specialists tabs (FR-M1-03); seeded events of this week (FR-M3-02). |
-| 3 | parent | Add an event, e.g. "Doctor visit" tomorrow at 14:00. | Event appears under the right day (FR-M3-01). |
-| 4 | parent | **Specialists**: link `nobody@synora.test`, type "Teacher". | "No registered specialist" error (FR-M2-02). |
-| 5 | parent | Link `teacher@synora.test`, type "Teacher". Log out. | Teacher appears in the list next to the linked therapist (FR-M2-01, FR-M2-04). |
-| 6 | teacher | Sign in. | Only Schedule and Tasks tabs; Demo Child is listed (FR-M2-06). |
-| 7 | teacher | **Tasks**: assign "Draw a circle", area Motor. Log out. | Task with status Pending (FR-M4-01). |
-| 8 | child | Sign in as `child@synora.test`. | Only "My tasks" and "Upcoming events", no tabs (FR-M3-03, FR-M4-04). |
-| 9 | child | Click **Mark as done** on "Draw a circle". Log out. | Status Completed (FR-M4-02). |
-| 10 | teacher | Sign in, **Tasks**, tick "Only tasks I assigned". | "Draw a circle" shows Completed (FR-M4-03). Log out. |
-| 11 | parent | **Specialists**: Unlink the teacher, confirm. Log out. | Confirmation step, teacher removed (FR-M2-03). |
-| 12 | teacher | Sign in again. | "You are not linked to any child" – access removed (FR-M2-05). |
-| 13 | – | GitHub: Actions run of `main`, release `v0.1`; Jira board. | Unit tests and end-to-end test green in CI; tracked work. |
+| Account | Action | Demonstrates |
+|---|---|---|
+| Parent | Sign in; show role workspace and add a weekly event | M1, M3 |
+| Parent | Link teacher@synora.test with type Teacher | M2 |
+| Teacher | Add a dated observation; edit it and show Edited | M5 |
+| Teacher | Assign a task with area and a due date in the selected week | M4 |
+| Child | Sign in; show only own tasks/schedule and mark the task done | M1, M4 |
+| Teacher | Filter own assigned tasks and show Completed | M4 |
+| Teacher | Generate specialist summary and show explicit mock label | M8 |
+| Parent | Upload a PDF or supported image; show metadata, preview and download | M6 |
+| Parent | Show weekly total/per-area completion and an empty week | M7 |
+| Parent | Generate parent summary; open a source; save Helpful/Incorrect feedback | M8 |
+| Parent / Teacher | Unlink teacher; show teacher no longer sees the child | M2 |
+| Team | Show CI's three critical flows and measured coverage; current Jira work | Process and quality |
 
-## If something goes wrong
+## Reproduce the screen recording
 
-- Blank page or "Cannot reach the server": the backend is not running on port 3001.
-- Old data on screen: stop the backend, delete `backend/synora.db`, run `npm run seed`, start again.
-- The end-to-end test in `e2e/` runs the same flow automatically: `cd e2e && npm test`.
+From the repository root, after installing all dependencies and Playwright Chromium:
+
+```bash
+npx --prefix e2e playwright test --config=e2e/demo.config.js
+```
+
+This uses a fresh E2E database and synthetic exercise image. It records a WebM and chapter timing data; the committed MP4 adds English chapter captions and has no voice impersonation. The demo is separate from the normal CI tests.
+
+## Remaining publication steps
+
+The v0.2 PR must receive teammate review and pass CI before merge. The v0.2 tag/release must point to the merged implementation. The team confirmed the final report and demo-link submission deadline on WebOnline as 3 January 2027 at 23:59 (Türkiye time).

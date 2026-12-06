@@ -36,14 +36,15 @@ export async function api(path, { method = 'GET', body } = {}) {
   const headers = {};
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
-  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  const multipart = body instanceof FormData;
+  if (body !== undefined && !multipart) headers['Content-Type'] = 'application/json';
 
   let res;
   try {
     res = await fetch(`/api${path}`, {
       method,
       headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined ? undefined : multipart ? body : JSON.stringify(body),
     });
   } catch {
     throw new ApiError(0, 'Cannot reach the server. Is the backend running?');
@@ -56,4 +57,18 @@ export async function api(path, { method = 'GET', body } = {}) {
     throw new ApiError(res.status, data.error || `Request failed (${res.status})`);
   }
   return data;
+}
+
+// Files require the same JWT as JSON routes; never place a token in a URL.
+export async function documentBlob(path) {
+  const token = getToken();
+  let res;
+  try { res = await fetch(`/api${path}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} }); }
+  catch { throw new ApiError(0, 'Cannot reach the server. Is the backend running?'); }
+  if (!res.ok) {
+    if (res.status === 401) onUnauthorized();
+    const data = await res.json().catch(() => ({}));
+    throw new ApiError(res.status, data.error || 'Cannot open document');
+  }
+  return res.blob();
 }

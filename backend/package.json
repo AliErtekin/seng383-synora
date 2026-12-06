@@ -1,6 +1,6 @@
 {
   "name": "synora-backend",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "SYNORA backend: Express API with SQLite",
   "main": "src/server.js",
@@ -11,6 +11,7 @@
     "seed": "node src/seed.js"
   },
   "jest": {
+    "coverageThreshold": { "global": { "branches": 40 } },
     "testEnvironment": "node",
     "collectCoverageFrom": [
       "src/**/*.js",
@@ -22,7 +23,8 @@
     "better-sqlite3": "^12.0.0",
     "cors": "^2.8.5",
     "express": "^4.21.0",
-    "jsonwebtoken": "^9.0.2"
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0"
   },
   "devDependencies": {
     "jest": "^29.7.0",

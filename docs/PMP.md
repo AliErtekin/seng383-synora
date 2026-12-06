@@ -1,17 +1,14 @@
 # Project Management Plan (PMP)
 
-> The purpose of this PMP is to practice planning and tracking work in Jira. Keep it short: most of the content is a summary of what you set up in Jira.
-> Keep this file at `docs/PMP.md`. Each section is one Jira epic (PMP-1 … PMP-6); mark the epic Done when the section is complete.
-> Save screenshots in `docs/img/`.
 
 | Section | Content | Required by |
 |---|---|---|
-| PMP-1 | Project, Jira setup, team and roles | Week 6 |
+| PMP-1 | Project, Jira setup, team and roles | Weeks 4–5 |
 | PMP-2 | Work packages (epics) and sprint plan | Week 6 |
-| PMP-3 | Progress review: mid-term (v0.1) | Mid-term evaluation (Week 8 / 9) |
-| PMP-4 | Progress review: v0.2 | Week 10 |
-| PMP-5 | Progress review: final (v1.0) | Final evaluation |
-| PMP-6 | Retrospective | Final evaluation |
+| PMP-3 | Development progress review | Week 7 |
+| PMP-4 | Midterm progress baseline | Week 8 |
+| PMP-5 | Release v0.2 progress review | Week 10 |
+| PMP-6 | Retrospective | Week 11 |
 
 ---
 
@@ -37,11 +34,10 @@
 
 ### Work Packages (Epics)
 
-> One row per Jira epic. Number of tasks = how many tasks you created under that epic.
 
 | Epic | Owner | Number of tasks | Planned sprint(s) |
 |---|---|---|---|
-| M1 | Ali Ertekin | 8 | Sprint 1,2,4 |
+| M1 | Ali Ertekin | 9 | Sprint 1,2,3,4 |
 | M2 | Muhammed Eren Yanık | 3 | Sprint 2 |
 | M3 | Ali Ertekin | 2 | Sprint 2 |
 | M4 | Ali Ertekin | 2 | Sprint 2 |
@@ -49,11 +45,10 @@
 | M6 | Ali Ertekin | 2 | Sprint 3 |
 | M7 | Ali Ertekin | 2 | Sprint 3 |
 | M8 | Ali Ertekin | 3 | Sprint 3,4|
-| DESIGN | Ali Ertekin | 3 | Sprint 2 |
+| DESIGN | Ali Ertekin | 4 | Sprint 2,3 |
 
 ### Sprint Plan
 
-> One row per Jira sprint. Align sprints with the weekly schedule.
 
 | Sprint | Weeks | Sprint goal | Ends with |
 |---|---|---|---|
@@ -68,7 +63,7 @@
 
 **Jira board screenshot:** ![Jira board at release v0.1](img/jira-board-v0.1.png)
 
-*Status at release v0.1 (Week 8, 2026-11-22).*
+*Historical status at release v0.1 (Week 8, 2026-11-21). The revised schedule places PMP-3 in Week 7; this retained release snapshot is not retrodated.*
 
 | Epic | Planned for this point | Status (Done / In progress / Not started) |
 |---|---|---|
@@ -90,7 +85,7 @@
 
 ---
 
-## PMP-4. Progress Review: v0.2
+## PMP-4. Midterm Progress Baseline (Week 8)
 
 **Jira board screenshot:** ![Jira board at release v0.1](img/jira-board-v0.1.png)
 
@@ -111,20 +106,40 @@
 
 ---
 
-## PMP-5. Progress Review: Final (v1.0)
+## PMP-5. Progress Review: v0.2 (Week 10)
 
-**Jira board screenshot:**  
+**Recorded:** 2026-12-06, with [PR #19](https://github.com/AliErtekin/seng383-synora/pull/19) open and AliErtekin requested as reviewer. Teammate approval and release publication are pending.
+**Jira board:** https://g9synora.atlassian.net/jira/software/projects/SCRUM/boards/1
+**Jira board screenshot:** ![Authenticated Sprint 3 board, 2026-12-06, before the final PMP-5 review transition](img/jira-board-v0.2.jpg)
 
-| Epic | Planned for this point | Status (Done / In progress / Not started) |
+**Jira evidence:** [Sprint 3 API snapshot](evidence/jira-week10.md). The screenshot shows 10 implementation tasks In Review and PMP-5 In Progress at capture time; the v0.1 image above is historical.
+
+| Epic / task | Planned for Week 10 | Verified progress at this review |
 |---|---|---|
-| | | |
-| | | |
+| M1–M4 | Preserve the working v0.1 features | Implemented; existing tests retained; current-link access reused |
+| M5 / SCRUM-35–36 | Dated specialist entries, own-author edits, Edited label | Implemented and tested; awaiting PR review/merge |
+| M6 / SCRUM-37–38 | PDF/image upload, metadata, view/download; child denied | Implemented and tested; 5 MiB and byte-type validation |
+| M7 / SCRUM-39–40 | Weekly total and per-area completion rates | Implemented and tested; child/week isolation and empty weeks |
+| M8 / SCRUM-41–42 | Role-specific summaries, source links, feedback, mock CI | Gemini adapter and deterministic mock implemented/tested; a live call with the team's key is not verified |
+| DESIGN / SCRUM-63 | Final SRS and SDD aligned to implementation | Final versions prepared on the integration branch; review/merge pending |
+| Quality / SCRUM-62 | Three SRS critical E2E flows and branch coverage ≥40% | 76 backend + 28 frontend tests; 4 browser tests including all three critical flows passed locally |
+| Release v0.2 | Reviewed, green CI, merged and tagged | [PR #19](https://github.com/AliErtekin/seng383-synora/pull/19) open; [Node CI run 41](https://github.com/AliErtekin/seng383-synora/actions/runs/47643897336) passed all three jobs; teammate review, merge and tag/publication pending |
 
-**Changes to the plan (if any):**
+**CI evidence:** [Node CI run 41](https://github.com/AliErtekin/seng383-synora/actions/runs/47643897336) passed Backend, Frontend and End-to-end (Playwright) against source commit `ad45e78854b7eee00f484b5f61e66f92baa9c90d`. Later evidence/report-only updates do not change this source code.
+
+**Measured branch coverage:** backend 92.07%, frontend 88.88% on the implemented v0.2 scope. Both test runners enforce a 40% minimum. These measurements do not establish a successful live Gemini call.
+
+**Changes to the plan:**
+
+- The instructor's revised email sets PMP-5 in Week 10, PMP-6 in Week 11, v1.0/final peer review in Week 12 and the in-person final evaluation on Monday 21 December (Week 13). Every team member must attend.
+- SCRUM-62 tracks Eren's integration/testing contribution; SCRUM-63 tracks final design documents. Existing module owners remain unchanged. M1 now has 9 tasks and DESIGN has 4.
+- SCRUM-46 was moved to Sprint 3 and renamed for this Week 10 v0.2 review; SCRUM-43 retains the Week 8 baseline.
+- The team confirmed that the WebOnline deadline for the final report, including the demo video link, is 3 January 2027 at 23:59 (Türkiye time). A report draft and real screen-recorded demo are prepared; no WebOnline submission is claimed.
+- No Week 10 meeting attendance or instructor feedback is invented. The 23 November meeting is recorded separately in docs/meetings/2026-11-23-team-meeting.md.
 
 ---
 
-## PMP-6. Retrospective
+## PMP-6. Retrospective (Week 11)
 
 - What worked well in using Jira:
 - What we would do differently:

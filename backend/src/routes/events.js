@@ -1,6 +1,6 @@
 const express = require('express');
 const { requireSession, requireRole } = require('../auth');
-const { requireChildAccess } = require('../access');
+const { requireChildAccess, parseId } = require('../access');
 
 // M3 – Weekly schedule.
 //   GET  /api/children/:childId/events?weekStart=YYYY-MM-DD[&tz=180]  parent, linked specialist, child
@@ -65,6 +65,13 @@ function eventsRouter(db) {
       .run(req.child.id, req.user.id, title.trim(), startsAtUtc);
     const row = db.prepare('SELECT * FROM events WHERE id = ?').get(result.lastInsertRowid);
     return res.status(201).json({ event: toEvent(row) });
+  });
+
+  router.get('/:eventId', ...access, (req, res) => {
+    const id = parseId(req.params.eventId);
+    if (!id) return res.status(400).json({ error: 'Invalid event ID' });
+    const row = db.prepare('SELECT * FROM events WHERE id = ? AND child_id = ?').get(id, req.child.id);
+    return row ? res.json({ event: toEvent(row) }) : res.status(404).json({ error: 'Event not found' });
   });
 
   return router;
