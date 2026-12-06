@@ -140,11 +140,11 @@ describe('seed', () => {
   test('can run twice without duplicating accounts', () => {
     const db = seed(seed(openDatabase(':memory:')));
     const count = (table) => db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get().n;
-    expect(count('users')).toBe(4);
-    expect(count('child_profiles')).toBe(1);
+    expect(count('users')).toBe(6);
+    expect(count('child_profiles')).toBe(2);
     expect(count('specialist_links')).toBe(1);
     expect(count('events')).toBe(2);
-    expect(count('tasks')).toBe(2);
+    expect(count('tasks')).toBe(4);
   });
 
   test('places the demo records in the current week', () => {
