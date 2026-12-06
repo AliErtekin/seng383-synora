@@ -4,9 +4,9 @@
 **Team:** SYNORA (G9, Section 2)
 **Authors:** Ali Ertekin, Muhammed Eren Yanık, Bora Yaman
 **Report date:** 2026-12-06
-**Status:** Week 10 draft for team review; v0.2 implementation candidate. This is not a claim that v1.0 or a WebOnline submission is complete.
+**Status:** Week 10 draft; release v0.2 (M1–M8) is published. This is not a claim that v1.0 or a WebOnline submission is complete.
 
-**Demo video:** [Watch/download the actual M1-M8 screen recording](https://github.com/AliErtekin/seng383-synora/blob/SCRUM-62-v0.2-week-10/docs/demo/synora-v0.2-demo.mp4).
+**Demo video:** [Watch/download the actual M1-M8 screen recording](https://github.com/AliErtekin/seng383-synora/blob/main/docs/demo/synora-v0.2-demo.mp4).
 The approximately 1 minute 41 second video uses real frontend/API/database interactions, synthetic accounts and explicit deterministic AI mock mode. English chapter captions are embedded; it does not claim a live Gemini call.
 
 ## 1. Purpose and scope
@@ -71,11 +71,11 @@ Mock mode is deterministic, clearly labelled and forced in E2E/CI. HTTP contract
 
 Both unit-test runners enforce at least 40% branch coverage for v0.2. The separate SRS critical flows are: (1) specialist linking/unlinking and immediate denial, (2) assignment/completion/status across roles, and (3) role-based weekly summaries with source links, isolation and saved parent feedback. An additional browser test covers observations, files and statistics.
 
-Negative tests include unauthorized roles, another family's records, missing/invalid dates, unsupported and oversized files, cross-author edits, fabricated AI sources and unlinking while awaiting the provider. [Node CI run 41](https://github.com/AliErtekin/seng383-synora/actions/runs/47643897336) also passed Backend, Frontend and End-to-end (Playwright) on source commit `ad45e78854b7eee00f484b5f61e66f92baa9c90d`. Teammate review remains pending.
+Negative tests include unauthorized roles, another family's records, missing/invalid dates, unsupported and oversized files, cross-author edits, fabricated AI sources and unlinking while awaiting the provider. [Node CI run 41](https://github.com/AliErtekin/seng383-synora/actions/runs/47643897336) also passed Backend, Frontend and End-to-end (Playwright) on source commit `ad45e78854b7eee00f484b5f61e66f92baa9c90d`. The pull request was reviewed and merged.
 
 ## 7. Delivery status and remaining work
 
-v0.0 and v0.1 are published. The Week 10 v0.2 implementation, final SRS/SDD, PMP-5 update, demo and this report draft are prepared for review. [PR #19](https://github.com/AliErtekin/seng383-synora/pull/19) is open with AliErtekin requested as reviewer. Its source passed all three CI jobs; teammate approval and merge are required before the v0.2 tag/release is published from merged main. Existing task owners have not been reassigned.
+v0.0 and v0.1 are published. The Week 10 v0.2 implementation, final SRS/SDD, PMP-5 update, demo and this report draft were reviewed and merged in [PR #19](https://github.com/AliErtekin/seng383-synora/pull/19) with all three CI jobs green, and release [v0.2](https://github.com/AliErtekin/seng383-synora/releases/tag/v0.2) was published from the merged `main` commit.
 
 PMP-5 now includes a [real signed-in Jira board screenshot](img/jira-board-v0.2.jpg) and an [authenticated API snapshot](evidence/jira-week10.md). The image shows the review-stage sprint before the final PMP-5 review transition. A live Gemini demonstration requires the team's credentials/model. Week 11 PMP-6 and Week 12 v1.0/final peer review remain scheduled work. All members must attend the lab evaluation on Monday 21 December 2026.
 
@@ -83,4 +83,4 @@ The team confirmed the WebOnline final-report deadline as 3 January 2027 at 23:5
 
 ## 8. AI assistance declaration
 
-OpenAI Codex assisted with implementation, tests, documentation and automated recording. Generated changes follow the same test and teammate-review process as other changes. The team remains responsible for reviewing and explaining the code. The new v0.2 integration is awaiting that review; no review or approval is fabricated.
+OpenAI Codex assisted with implementation, tests, documentation and automated recording. Generated changes follow the same test and teammate-review process as other changes. The team remains responsible for reviewing and explaining the code. The v0.2 integration was reviewed by a teammate before merge.
