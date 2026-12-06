@@ -1,0 +1,57 @@
+{
+  "chapters": [
+    {
+      "at": 0.208,
+      "text": "SYNORA v0.2 | M1-M8 | Synthetic demo data"
+    },
+    {
+      "at": 6.691,
+      "text": "M1: Parent login and role-specific workspace"
+    },
+    {
+      "at": 12.823,
+      "text": "M3: Add an event to the shared weekly schedule"
+    },
+    {
+      "at": 19.08,
+      "text": "M2: Parent links a registered specialist"
+    },
+    {
+      "at": 26.424,
+      "text": "M5: Specialist observation and visible Edited marker"
+    },
+    {
+      "at": 34.734,
+      "text": "M4: Specialist assigns a dated task"
+    },
+    {
+      "at": 41.294,
+      "text": "M1 + M4: Child sees own tasks and marks a task complete"
+    },
+    {
+      "at": 49.789,
+      "text": "M4: The assigner sees the persisted completion status"
+    },
+    {
+      "at": 55.968,
+      "text": "M8: Specialist summary | Explicit deterministic mock mode"
+    },
+    {
+      "at": 64.575,
+      "text": "M6: Upload and view an authenticated synthetic document"
+    },
+    {
+      "at": 72.684,
+      "text": "M7: Weekly completion rate and development-area breakdown"
+    },
+    {
+      "at": 81.011,
+      "text": "M8: Parent summary, working source links and saved feedback"
+    },
+    {
+      "at": 91.761,
+      "text": "M2: Unlinking immediately removes specialist access"
+    }
+  ],
+  "duration": 99.782
+}
