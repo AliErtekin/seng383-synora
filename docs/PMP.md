@@ -37,7 +37,7 @@
 
 | Epic | Owner | Number of tasks | Planned sprint(s) |
 |---|---|---|---|
-| M1 | Ali Ertekin | 9 | Sprint 1,2,3,4 |
+| M1 | Ali Ertekin | 10 | Sprint 1,2,3,4 |
 | M2 | Muhammed Eren Yanık | 3 | Sprint 2 |
 | M3 | Ali Ertekin | 2 | Sprint 2 |
 | M4 | Ali Ertekin | 2 | Sprint 2 |
@@ -141,5 +141,16 @@
 
 ## PMP-6. Retrospective (Week 11)
 
+*Recorded 2026-12-11, after release v0.2.*
+
 - What worked well in using Jira:
+  - Every branch, commit and pull request carried its Jira key, so the GitHub for Jira integration showed the code, pull requests and CI behind each task.
+  - The fixed epic structure (PMP-1 to PMP-6, M1 to M8, plus DESIGN) kept the PMP-2 work-package table and the board in step; each progress review could be checked against the board.
+  - One sprint per release (v0.0, v0.1, v0.2, v1.0) gave each sprint a clear goal, and the In Review status matched the pull-request review step.
+  - Board screenshots and the board itself served as evidence in the progress reviews (PMP-3, PMP-5).
 - What we would do differently:
+  - Start development earlier and spread it evenly: most of M1–M4 was built in the week before the mid-term, and M5–M8 arrived as one large pull request on the last day of Week 10. Smaller pull requests per task would be easier to review.
+  - Approve every pull request before merging: several pull requests were merged first and approved afterwards.
+  - Keep Jira assignees equal to the person doing the work, and split tasks between members from the start; some tasks were assigned to one member but implemented by another under an integration task.
+  - Set up Jira before the first commit: the first commits were made before the project existed in Jira and carry no keys.
+  - Check the course schedule before planning: the sprint plan and the SRS/SDD version labels had to be changed several times as the schedule was clarified.
