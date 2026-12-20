@@ -85,7 +85,7 @@ For example, copy `backend/.env.example` to `backend/.env`, fill the values loca
 node --env-file=.env src/server.js
 ```
 
-Never commit `.env`. The adapter sends only authorized weekly tasks, events and observations. Gemini selects source IDs; server templates render role-specific factual excerpts and links, without accepting arbitrary model recommendations. The live API transport is covered by stubbed contract tests; a successful live call with the team's key is a separate manual verification.
+Never commit `.env`. The adapter sends only authorized weekly tasks, events and observations. Gemini selects source IDs; server templates render role-specific factual excerpts and links, without accepting arbitrary model recommendations. The live API transport is covered by stubbed contract tests, and a live call with the team's key was verified on 2026-12-20 with `GEMINI_MODEL=gemini-3.5-flash-lite` (the summary is labelled Gemini instead of mock). Older models such as `gemini-2.5-flash` are no longer available to new keys. If a summary fails, the backend console prints the reason, for example `AI summary failed: Gemini service unavailable (HTTP 404)`.
 
 ## Run the tests
 

@@ -24,7 +24,7 @@ async function generateSelection({ role, records, mode = process.env.AI_MODE || 
           required: ['sourceIds'], additionalProperties: false } },
     }),
   });
-  if (!response.ok) throw new Error('Gemini service unavailable');
+  if (!response.ok) throw new Error(`Gemini service unavailable (HTTP ${response.status})`);
   const body = await response.json();
   const text = body.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('');
   const parsed = JSON.parse(text || '{}');

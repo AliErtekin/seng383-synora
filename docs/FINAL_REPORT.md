@@ -55,7 +55,7 @@ PMP: [project plan and Week 10 progress review](PMP.md)
 
 Only backend summary.js accesses the provider. In Gemini mode it requires the team's GEMINI_API_KEY and GEMINI_MODEL. Separate role prompts receive only authorized tasks, events and observations from the selected child/week. Gemini returns source IDs; unknown, duplicate or excessive IDs are rejected. The server renders short role-specific facts, rather than displaying arbitrary model-authored decisions or medical recommendations.
 
-Mock mode is deterministic, clearly labelled and forced in E2E/CI. HTTP contract tests cover the real adapter shape using stubbed transport; a successful call with a real team API key has not been verified. Provider/configuration failures return a visible error and do not silently switch modes. Specialist membership is checked again after a provider response.
+Mock mode is deterministic, clearly labelled and forced in E2E/CI. HTTP contract tests cover the real adapter shape using stubbed transport; a live call with the team's API key was verified on 2026-12-20 using `gemini-3.5-flash-lite`. Provider/configuration failures return a visible error and do not silently switch modes. Specialist membership is checked again after a provider response.
 
 ## 6. Verification
 
