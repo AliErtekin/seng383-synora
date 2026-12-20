@@ -46,7 +46,9 @@ function summariesRouter(db, adapter = generateSelection) {
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).run(req.child.id, req.user.id, req.user.role, weekStart,
         renderSummary(req.user.role, selected, weekStart), JSON.stringify(sources), output.provider, new Date().toISOString());
       return res.status(201).json({ summary: toSummary(find(req, result.lastInsertRowid)) });
-    } catch {
+    } catch (err) {
+      // Logged on the server only (never the API key); the client gets a generic message.
+      if (process.env.NODE_ENV !== 'test') console.error(`AI summary failed: ${err.message}`);
       return res.status(503).json({ error: 'Summary unavailable. Check the backend AI configuration or try again.' });
     }
   });
