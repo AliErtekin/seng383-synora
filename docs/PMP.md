@@ -44,7 +44,7 @@
 | M5 | Ali Ertekin | 2 | Sprint 3 |
 | M6 | Ali Ertekin | 2 | Sprint 3 |
 | M7 | Ali Ertekin | 2 | Sprint 3 |
-| M8 | Ali Ertekin | 3 | Sprint 3,4|
+| M8 | Ali Ertekin | 4 | Sprint 3,4|
 | DESIGN | Ali Ertekin | 4 | Sprint 2,3 |
 
 ### Sprint Plan

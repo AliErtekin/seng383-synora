@@ -3,8 +3,8 @@
 **Course:** SENG 383 - Software Project III, Fall 2026
 **Team:** SYNORA (G9, Section 2)
 **Authors:** Ali Ertekin, Muhammed Eren Yanık, Bora Yaman
-**Report date:** 2026-12-06
-**Status:** Week 10 draft; release v0.2 (M1–M8) is published. This is not a claim that v1.0 or a WebOnline submission is complete.
+**Report date:** 2026-12-20
+**Status:** Draft after release v1.0 (M1–M8). The final version, with the demo video link, is submitted on WebOnline.
 
 **Demo video:** [Watch/download the actual M1-M8 screen recording](https://github.com/AliErtekin/seng383-synora/blob/main/docs/demo/synora-v0.2-demo.mp4).
 The approximately 1 minute 41 second video uses real frontend/API/database interactions, synthetic accounts and explicit deterministic AI mock mode. English chapter captions are embedded; it does not claim a live Gemini call.
