@@ -55,7 +55,7 @@ function renderSummary(role, records, weekStart) {
   const lines = records.map((r) => {
     const label = safeLabel(r);
     if (r.type === 'task') return `${role === 'specialist' ? `[${r.area}] ` : ''}${label}: ${r.status}, due ${r.dueDate}.`;
-    if (r.type === 'event') return `Scheduled: ${label} at ${r.startsAt}.`;
+    if (r.type === 'event') return `Scheduled: ${label} on ${String(r.startsAt).slice(0, 10)}.`;
     return `Observation on ${r.observedOn}: ${label}. Open the source for the full entry.`;
   });
   return `${heading}\n${lines.join('\n')}\nFor review by a person; no diagnosis, treatment advice or automated decision.`;

@@ -65,13 +65,13 @@ function seed(db, now = new Date()) {
     }
 
     // Separate child and week make summary isolation visible and testable in a demo.
-    for (const [profile, owner, title, due] of [
-      [otherChildId, otherParent, 'PRIVATE_OTHER_FAMILY_TASK', dayOfThisWeek(2, now)],
-      [childId, parent, 'PREVIOUS_WEEK_TASK', dayOfThisWeek(-2, now)],
+    for (const [profile, owner, title, description, due] of [
+      [otherChildId, otherParent, 'Build a block tower', 'Another family\'s task; never shown to Demo Child\'s family.', dayOfThisWeek(2, now)],
+      [childId, parent, 'Sort shapes by colour', 'Practice from last week.', dayOfThisWeek(-2, now)],
     ]) {
       if (!db.prepare('SELECT 1 FROM tasks WHERE child_id = ? AND title = ?').get(profile, title)) {
         db.prepare(`INSERT INTO tasks (child_id, assigned_by_user_id, title, description, development_area, due_date)
-          VALUES (?, ?, ?, 'Synthetic isolation example', 'language', ?)`).run(profile, owner, title, due);
+          VALUES (?, ?, ?, ?, 'language', ?)`).run(profile, owner, title, description, due);
       }
     }
   })();
