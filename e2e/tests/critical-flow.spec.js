@@ -96,8 +96,8 @@ test('Flow 3: role-specific summary is isolated, sources open and parent feedbac
   await page.getByRole('button', { name: 'Generate summary' }).click();
   await expect(page.getByText('AI-generated', { exact: true })).toBeVisible();
   await expect(page.getByTestId('summary-text')).toContainText('Your weekly overview');
-  await expect(page.getByTestId('summary-text')).not.toContainText('PRIVATE_OTHER_FAMILY_TASK');
-  await expect(page.getByTestId('summary-text')).not.toContainText('PREVIOUS_WEEK_TASK');
+  await expect(page.getByTestId('summary-text')).not.toContainText('Build a block tower');
+  await expect(page.getByTestId('summary-text')).not.toContainText('Sort shapes by colour');
   await page.getByRole('link', { name: /^task #/ }).first().click();
   await expect(page.getByRole('region', { name: 'Source record' })).toBeVisible();
   await page.getByRole('button', { name: 'Helpful', exact: true }).click();
@@ -114,7 +114,7 @@ test('Flow 3: role-specific summary is isolated, sources open and parent feedbac
   await page.getByRole('button', { name: 'Generate summary' }).click();
   await expect(page.getByTestId('summary-text')).toContainText('Specialist record review');
   await expect(page.getByRole('button', { name: 'Helpful', exact: true })).toHaveCount(0);
-  await expect(page.getByTestId('summary-text')).not.toContainText('PRIVATE_OTHER_FAMILY_TASK');
+  await expect(page.getByTestId('summary-text')).not.toContainText('Build a block tower');
 });
 
 test('M5–M7: observation edit mark, image upload/view/download and selected-week statistics', async ({ page }) => {
