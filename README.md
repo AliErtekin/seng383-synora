@@ -4,9 +4,9 @@ SYNORA is a web platform that brings parents, specialists and children together 
 
 Course project for SENG 383 – Software Project III, Fall 2026 (Çankaya University).
 
-**Current version:** `v0.2` – M1–M8 ([release notes](https://github.com/AliErtekin/seng383-synora/releases/tag/v0.2)). See [Releases](https://github.com/AliErtekin/seng383-synora/releases) for all published versions.
+**Current version:** `v1.0` – M1–M8, final release ([release notes](https://github.com/AliErtekin/seng383-synora/releases/tag/v1.0)). See [Releases](https://github.com/AliErtekin/seng383-synora/releases) for all published versions.
 
-## Features in v0.2
+## Features in v1.0
 
 | Module | What works |
 |---|---|
@@ -97,7 +97,7 @@ cd frontend && npm test     # Vitest + Testing Library, with coverage
 cd e2e && npm ci && npx playwright install chromium && npm test
 ```
 
-CI (GitHub Actions) runs backend/frontend tests with a branch-coverage gate of at least 40%, builds the frontend, then runs the three separate SRS critical flows plus an M5–M7 browser test. Playwright forces AI mock mode. All run on pull requests to `main`.
+CI (GitHub Actions) runs backend/frontend tests with a branch-coverage gate of at least 40%, builds the frontend, then runs 12 Playwright tests: the three SRS critical flows, an M5–M7 browser test and one end-to-end test for each of M1–M8 (`e2e/tests/modules.spec.js`). Playwright forces AI mock mode. All run on pull requests to `main`.
 
 ## Project structure
 
