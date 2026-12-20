@@ -23,7 +23,7 @@ Use only synthetic demo accounts (all passwords: Demo1234!). The recording in do
 | Parent | Show weekly total/per-area completion and an empty week | M7 |
 | Parent | Generate parent summary; open a source; save Helpful/Incorrect feedback | M8 |
 | Parent / Teacher | Unlink teacher; show teacher no longer sees the child | M2 |
-| Team | Show CI's three critical flows and measured coverage; current Jira work | Process and quality |
+| Team | Show CI's 12 end-to-end tests (including M1–M8) and measured coverage; current Jira work | Process and quality |
 
 ## Reproduce the screen recording
 
@@ -37,4 +37,4 @@ This uses a fresh E2E database and synthetic exercise image. It records a WebM a
 
 ## Remaining publication steps
 
-The v0.2 PR must receive teammate review and pass CI before merge. The v0.2 tag/release must point to the merged implementation. The team confirmed the final report and demo-link submission deadline on WebOnline as 3 January 2027 at 23:59 (Türkiye time).
+Release v1.0 is published, and its CI checks passed. The final peer review and WebOnline submission still require confirmation. Use the v1.0 demo script for the in-person evaluation on 21 December. The team confirmed the final report and demo-link submission deadline on WebOnline as 3 January 2027 at 23:59 (Türkiye time).
