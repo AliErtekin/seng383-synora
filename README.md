@@ -97,7 +97,7 @@ cd frontend && npm test     # Vitest + Testing Library, with coverage
 cd e2e && npm ci && npx playwright install chromium && npm test
 ```
 
-CI (GitHub Actions) runs backend/frontend tests with a branch-coverage gate of at least 40%, builds the frontend, then runs 12 Playwright tests: the three SRS critical flows, an M5–M7 browser test and one end-to-end test for each of M1–M8 (`e2e/tests/modules.spec.js`). Playwright forces AI mock mode. All run on pull requests to `main`.
+CI (GitHub Actions) runs backend/frontend tests with a branch-coverage gate of at least 60% (the v1.0 requirement), builds the frontend, then runs 12 Playwright tests: the three SRS critical flows, an M5–M7 browser test and one end-to-end test for each of M1–M8 (`e2e/tests/modules.spec.js`). Playwright forces AI mock mode. All run on pull requests to `main`.
 
 ## Project structure
 
